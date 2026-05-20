@@ -1,0 +1,30 @@
+name: filesystem-mcp
+version: 1.0.0
+schema_version: 1
+maintainer:
+  name: Aether Core
+  public_key: "ed25519:0000000000000000000000000000000000000000000000000000000000000000"
+license: Apache-2.0
+plugin_type: out-of-process
+capability_class: mcp-server
+intent:
+  primary: Filesystem read/write/list via MCP (Model Context Protocol)
+keywords: [filesystem, mcp, file, directory]
+provides:
+  - Tools:1.0
+side_effects:
+  filesystem:
+    read: ["${HOME}"]
+    write: ["${HOME}/.aether/data"]
+resources:
+  memory_mb_idle: 25
+  memory_mb_active: 60
+  cold_start_ms: 400
+platforms:
+  supported: [linux-x64, linux-arm64, macos-x64, macos-arm64, windows-x64]
+entry:
+  type: stdio
+  command: ["python", "-u", "-m", "filesystem_mcp_server"]
+  env_required: []
+audit:
+  level: experimental

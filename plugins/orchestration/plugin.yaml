@@ -1,0 +1,25 @@
+name: orchestration
+version: 1.0.0
+schema_version: 1
+maintainer:
+  name: Aether Core
+  public_key: "ed25519:0000000000000000000000000000000000000000000000000000000000000000"
+license: Apache-2.0
+plugin_type: in-process
+capability_class: orchestration
+intent:
+  primary: Drive the inference/tool dispatch loop in one of several modes
+  secondary:
+    - Pluggable inference orchestration so the agent loop stays thin
+    - Modes - sequential, parallel, hierarchical, ReAct
+keywords: [orchestration, react, parallel, hierarchical, planning]
+provides:
+  - Orchestration:1.0
+resources:
+  memory_mb_idle: 2
+  memory_mb_active: 4
+  cold_start_ms: 10
+platforms:
+  supported: [linux-x64, linux-arm64, macos-x64, macos-arm64, windows-x64]
+audit:
+  level: experimental

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://registry.aether.io/schemas/index.schema.json",
+  "version": 1,
+  "updated_at": "2026-05-20T00:00:00Z",
+  "plugins": [
+    {
+      "name": "ollama-model",
+      "version": "1.0.0",
+      "capability_class": "model",
+      "intent": "Run inference via local Ollama HTTP server",
+      "keywords": ["ollama", "local", "llm", "privacy"],
+      "provides": ["Model:1.0"],
+      "trust_level": "experimental",
+      "platforms": ["linux-x64", "linux-arm64", "macos-x64", "macos-arm64", "windows-x64"],
+      "install_count": 0
+    },
+    {
+      "name": "sqlite-memory",
+      "version": "1.0.0",
+      "capability_class": "memory",
+      "intent": "Three-tier memory (working / daily / long-term)",
+      "keywords": ["memory", "sqlite", "recall"],
+      "provides": ["Memory:1.0"],
+      "trust_level": "experimental",
+      "platforms": ["linux-x64", "linux-arm64", "macos-x64", "macos-arm64", "windows-x64"],
+      "install_count": 0
+    },
+    {
+      "name": "cron-trigger",
+      "version": "1.0.0",
+      "capability_class": "trigger",
+      "intent": "Schedule events on a cron-like interval",
+      "keywords": ["cron", "schedule", "timer"],
+      "provides": ["EventTrigger:1.0"],
+      "trust_level": "experimental",
+      "platforms": ["linux-x64", "linux-arm64", "macos-x64", "macos-arm64", "windows-x64"],
+      "install_count": 0
+    },
+    {
+      "name": "filesystem-mcp",
+      "version": "1.0.0",
+      "capability_class": "mcp-server",
+      "intent": "Filesystem read/write/list via MCP",
+      "keywords": ["filesystem", "mcp", "file"],
+      "provides": ["Tools:1.0"],
+      "trust_level": "experimental",
+      "platforms": ["linux-x64", "linux-arm64", "macos-x64", "macos-arm64", "windows-x64"],
+      "install_count": 0
+    },
+    {
+      "name": "telegram-channel",
+      "version": "1.0.0",
+      "capability_class": "channel",
+      "intent": "Receive and send Telegram messages, acting as agent UI",
+      "keywords": ["telegram", "messaging", "channel", "bot"],
+      "provides": ["MessageChannel:1.0", "EventTrigger:1.0"],
+      "trust_level": "experimental",
+      "platforms": ["linux-x64", "linux-arm64", "macos-x64", "macos-arm64", "windows-x64"],
+      "install_count": 0
+    },
+    {
+      "name": "screen-capture",
+      "version": "1.0.0",
+      "capability_class": "os-capability",
+      "intent": "Cross-platform screen capture (mss-backed)",
+      "keywords": ["screen", "screenshot", "capture"],
+      "provides": ["ScreenCapture:1.0"],
+      "trust_level": "experimental",
+      "platforms": ["linux-x64", "linux-arm64", "macos-x64", "macos-arm64", "windows-x64"],
+      "install_count": 0
+    },
+    {
+      "name": "a11y-tree",
+      "version": "1.0.0",
+      "capability_class": "os-capability",
+      "intent": "Snapshot the system accessibility tree (cheap alternative to screenshots)",
+      "keywords": ["accessibility", "a11y", "axuielement"],
+      "provides": ["A11yTree:1.0"],
+      "trust_level": "experimental",
+      "platforms": ["macos-arm64", "macos-x64", "windows-x64", "linux-x64", "linux-arm64"],
+      "install_count": 0
+    },
+    {
+      "name": "input-injection",
+      "version": "1.0.0",
+      "capability_class": "os-capability",
+      "intent": "Inject mouse / keyboard events at the OS level",
+      "keywords": ["input", "mouse", "keyboard", "automation"],
+      "provides": ["InputInject:1.0"],
+      "trust_level": "experimental",
+      "platforms": ["linux-x64", "linux-arm64", "macos-x64", "macos-arm64", "windows-x64"],
+      "install_count": 0
+    },
+    {
+      "name": "browser-control",
+      "version": "1.0.0",
+      "capability_class": "os-capability",
+      "intent": "DOM-first browser automation via Playwright",
+      "keywords": ["browser", "playwright", "dom"],
+      "provides": ["Browser:1.0"],
+      "trust_level": "experimental",
+      "platforms": ["linux-x64", "linux-arm64", "macos-x64", "macos-arm64", "windows-x64"],
+      "install_count": 0
+    },
+    {
+      "name": "local-vlm",
+      "version": "1.0.0",
+      "capability_class": "model",
+      "intent": "Local vision-language model via Ollama (Qwen2.5-VL by default)",
+      "keywords": ["vlm", "vision", "qwen"],
+      "provides": ["VisionModel:1.0"],
+      "trust_level": "experimental",
+      "platforms": ["linux-x64", "linux-arm64", "macos-x64", "macos-arm64", "windows-x64"],
+      "install_count": 0
+    }
+  ]
+}

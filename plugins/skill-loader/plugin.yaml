@@ -1,0 +1,28 @@
+name: skill-loader
+version: 1.0.0
+schema_version: 1
+maintainer:
+  name: Aether Core
+  public_key: "ed25519:0000000000000000000000000000000000000000000000000000000000000000"
+license: Apache-2.0
+plugin_type: in-process
+capability_class: skill
+intent:
+  primary: Discover SKILL.md files and expose them as a Skill:1.0 capability
+  secondary:
+    - Inject relevant skill prompts into the agent loops system message
+    - "Cross-tool: skills authored here also work in Claude Code / Codex"
+keywords: [skill, prompt, workflow, system-prompt, instructions]
+provides:
+  - Skill:1.0
+side_effects:
+  filesystem:
+    read: ["${HOME}/.aether/skills", "${DATA_DIR}/skills"]
+resources:
+  memory_mb_idle: 3
+  memory_mb_active: 5
+  cold_start_ms: 30
+platforms:
+  supported: [linux-x64, linux-arm64, macos-x64, macos-arm64, windows-x64]
+audit:
+  level: experimental

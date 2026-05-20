@@ -1,0 +1,29 @@
+name: ollama-model
+version: 1.0.0
+schema_version: 1
+maintainer:
+  name: Aether Core
+  public_key: "ed25519:0000000000000000000000000000000000000000000000000000000000000000"
+license: Apache-2.0
+plugin_type: in-process
+capability_class: model
+intent:
+  primary: Run inference via local Ollama HTTP server
+  secondary:
+    - Privacy-first local inference
+    - Default model provider for Aether
+keywords: [ollama, local, llm, privacy, offline]
+provides:
+  - Model:1.0
+requires: []
+side_effects:
+  network:
+    outbound: ["localhost:11434", "127.0.0.1:11434"]
+resources:
+  memory_mb_idle: 8
+  memory_mb_active: 12
+  cold_start_ms: 50
+platforms:
+  supported: [linux-x64, linux-arm64, macos-x64, macos-arm64, windows-x64]
+audit:
+  level: experimental

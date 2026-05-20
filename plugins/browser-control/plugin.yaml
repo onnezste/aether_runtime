@@ -1,0 +1,25 @@
+name: browser-control
+version: 1.0.0
+schema_version: 1
+maintainer:
+  name: Aether Core
+  public_key: "ed25519:0000000000000000000000000000000000000000000000000000000000000000"
+license: Apache-2.0
+plugin_type: in-process
+capability_class: os-capability
+intent:
+  primary: DOM-first browser automation via Playwright (cheap alternative to vision)
+keywords: [browser, playwright, dom, chrome, web]
+provides:
+  - Browser:1.0
+side_effects:
+  network:
+    outbound: ["*:443", "*:80"]
+resources:
+  memory_mb_idle: 150
+  memory_mb_active: 500
+  cold_start_ms: 4000
+platforms:
+  supported: [linux-x64, linux-arm64, macos-x64, macos-arm64, windows-x64]
+audit:
+  level: experimental

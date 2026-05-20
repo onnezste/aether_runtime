@@ -1,0 +1,26 @@
+name: local-vlm
+version: 1.0.0
+schema_version: 1
+maintainer:
+  name: Aether Core
+  public_key: "ed25519:0000000000000000000000000000000000000000000000000000000000000000"
+license: Apache-2.0
+plugin_type: in-process
+capability_class: model
+intent:
+  primary: Local vision-language model via Ollama (Qwen2.5-VL by default)
+keywords: [vlm, vision, qwen, ollama, local, screen]
+provides:
+  - VisionModel:1.0
+requires: []
+side_effects:
+  network:
+    outbound: ["localhost:11434"]
+resources:
+  memory_mb_idle: 10
+  memory_mb_active: 15
+  cold_start_ms: 60
+platforms:
+  supported: [linux-x64, linux-arm64, macos-x64, macos-arm64, windows-x64]
+audit:
+  level: experimental

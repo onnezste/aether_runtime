@@ -1,0 +1,25 @@
+name: input-injection
+version: 1.0.0
+schema_version: 1
+maintainer:
+  name: Aether Core
+  public_key: "ed25519:0000000000000000000000000000000000000000000000000000000000000000"
+license: Apache-2.0
+plugin_type: in-process
+capability_class: os-capability
+intent:
+  primary: Inject mouse / keyboard events at the OS level
+keywords: [input, mouse, keyboard, automation, click]
+provides:
+  - InputInject:1.0
+side_effects:
+  os:
+    input_injection: true
+resources:
+  memory_mb_idle: 5
+  memory_mb_active: 8
+  cold_start_ms: 50
+platforms:
+  supported: [linux-x64, linux-arm64, macos-x64, macos-arm64, windows-x64]
+audit:
+  level: experimental

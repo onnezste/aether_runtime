@@ -1,0 +1,40 @@
+# Example Aether kernel config.
+#
+# Copy to ~/.aether/config.yaml OR pass with --config /path/to/this.yaml
+# Anything you set here is reachable via kernel.get_config("<dot.path>").
+# Explicit Kernel(config=...) kwargs override values here.
+
+# ---- Heartbeat (proactive messaging) ----
+heartbeat:
+  enabled: true                      # set true to make the agent proactively check in
+  interval_seconds: 1800             # how often to self-evaluate (1800 = 30 min)
+  session_id: heartbeat              # which session to write proactive messages into
+  channel_name: telegram-channel     # which MessageChannel to send through
+  channel_chat_id: 0                 # your Telegram chat id (find via @userinfobot)
+  # Optional: override the system prompt the model gets at each tick
+  # system_prompt: |
+  #   You are a proactive AI agent...
+
+# ---- Local Ollama model ----
+ollama:
+  base_url: http://localhost:11434
+  default_model: qwen3:8b            # MUST be a model you have pulled (ollama list)
+
+# ---- Vision-language model ----
+vlm:
+  base_url: http://localhost:11434
+  default_model: qwen2.5-vl:7b
+
+# ---- Memory ----
+memory:
+  data_dir: ~/.aether/memory         # where daily-YYYY-MM-DD.md and MEMORY.md live
+
+# ---- Router ----
+router:
+  data_dir: ~/.aether/router
+
+# ---- Skill loader ----
+skill:
+  dirs:
+    - ~/.aether/skills
+    - ${REPO_ROOT}/examples/skills

@@ -1,0 +1,29 @@
+name: rule-router
+version: 1.0.0
+schema_version: 1
+maintainer:
+  name: Aether Core
+  public_key: "ed25519:0000000000000000000000000000000000000000000000000000000000000000"
+license: Apache-2.0
+plugin_type: in-process
+capability_class: router
+intent:
+  primary: Pick which Model provider to use for each turn (4-tier decision)
+  secondary:
+    - Cheap fast models for short messages
+    - Expensive models for long reasoning
+    - Learn from per-turn outcomes over time
+keywords: [router, routing, model-selection, classifier]
+provides:
+  - Router:1.0
+side_effects:
+  filesystem:
+    write: ["${DATA_DIR}/router"]
+resources:
+  memory_mb_idle: 3
+  memory_mb_active: 6
+  cold_start_ms: 20
+platforms:
+  supported: [linux-x64, linux-arm64, macos-x64, macos-arm64, windows-x64]
+audit:
+  level: experimental

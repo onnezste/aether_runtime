@@ -1,0 +1,31 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+.DS_Store
+
+# Aether-specific
+~/.aether/
+.aether-state/
+*.db
+*.db-wal
+*.db-shm
+dev_keys/
+*.sig
+
+# Local kernel config (may contain bot tokens, chat ids)
+aether.yaml
+.aether.yaml
+aether.yml
+.aether.yml
+
+# IDE
+.vscode/
+.idea/
+*.swp

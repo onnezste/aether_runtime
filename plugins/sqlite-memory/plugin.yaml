@@ -1,0 +1,27 @@
+name: sqlite-memory
+version: 1.0.0
+schema_version: 1
+maintainer:
+  name: Aether Core
+  public_key: "ed25519:0000000000000000000000000000000000000000000000000000000000000000"
+license: Apache-2.0
+plugin_type: in-process
+capability_class: memory
+intent:
+  primary: Three-tier memory (working / short-term daily / long-term MEMORY.md)
+  secondary:
+    - Default memory backend for Aether agents
+keywords: [memory, sqlite, recall, dreaming]
+provides:
+  - Memory:1.0
+side_effects:
+  filesystem:
+    write: ["${DATA_DIR}/memory"]
+resources:
+  memory_mb_idle: 4
+  memory_mb_active: 8
+  cold_start_ms: 20
+platforms:
+  supported: [linux-x64, linux-arm64, macos-x64, macos-arm64, windows-x64]
+audit:
+  level: experimental

@@ -1,0 +1,25 @@
+name: a11y-tree
+version: 1.0.0
+schema_version: 1
+maintainer:
+  name: Aether Core
+  public_key: "ed25519:0000000000000000000000000000000000000000000000000000000000000000"
+license: Apache-2.0
+plugin_type: in-process
+capability_class: os-capability
+intent:
+  primary: Snapshot the system accessibility tree (cheap structured alternative to screenshots)
+keywords: [accessibility, a11y, AXUIElement, UIA, screen-reader]
+provides:
+  - A11yTree:1.0
+side_effects:
+  os:
+    screen_read: true
+resources:
+  memory_mb_idle: 10
+  memory_mb_active: 30
+  cold_start_ms: 150
+platforms:
+  supported: [macos-arm64, macos-x64, windows-x64, linux-x64, linux-arm64]
+audit:
+  level: experimental

@@ -1,0 +1,42 @@
+# Project-local Aether config — rename to `aether.yaml` (gitignored) and edit.
+#
+# Lookup order (first hit wins):
+#   1. --config /path  CLI flag
+#   2. $AETHER_CONFIG  env var
+#   3. ./aether.yaml or ./.aether.yaml in CWD   <-- this file
+#   4. ~/.aether/config.yaml
+# Explicit Kernel(config=...) Python kwargs always win over file values.
+
+# ---- Heartbeat (proactive messaging) ----
+heartbeat:
+  enabled: false                     # flip to true to make the agent proactively check in
+  interval_seconds: 1800             # how often to self-evaluate (1800 = 30 min)
+  session_id: heartbeat              # which session to write proactive messages into
+  channel_name: telegram-channel     # which MessageChannel to send through
+  channel_chat_id: 0                 # your Telegram chat id (find via @userinfobot)
+  # system_prompt: |
+  #   You are a proactive AI agent...
+
+# ---- Local Ollama model ----
+ollama:
+  base_url: http://localhost:11434
+  default_model: qwen3:8b            # MUST be a model you have pulled (ollama list)
+
+# ---- Vision-language model ----
+vlm:
+  base_url: http://localhost:11434
+  default_model: qwen2.5-vl:7b
+
+# ---- Memory ----
+memory:
+  data_dir: ~/.aether/memory
+
+# ---- Router ----
+router:
+  data_dir: ~/.aether/router
+
+# ---- Skill loader ----
+skill:
+  dirs:
+    - ~/.aether/skills
+    - ${REPO_ROOT}/examples/skills

@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://registry.aether.io/schemas/plugin.schema.json",
+  "title": "Aether Plugin Manifest",
+  "type": "object",
+  "required": [
+    "name",
+    "version",
+    "schema_version",
+    "maintainer",
+    "license",
+    "plugin_type",
+    "capability_class",
+    "intent",
+    "keywords",
+    "provides",
+    "platforms",
+    "audit"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[\\w.]+)?$"
+    },
+    "schema_version": { "type": "integer", "minimum": 1, "maximum": 1 },
+    "maintainer": {
+      "type": "object",
+      "required": ["name", "public_key"],
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "public_key": { "type": "string", "pattern": "^ed25519:[0-9a-fA-F]+$" }
+      }
+    },
+    "license": { "type": "string" },
+    "plugin_type": {
+      "type": "string",
+      "enum": ["in-process", "out-of-process", "data"]
+    },
+    "capability_class": {
+      "type": "string",
+      "enum": [
+        "model", "channel", "trigger", "mcp-server",
+        "os-capability", "memory", "orchestration",
+        "router", "skill", "client"
+      ]
+    },
+    "intent": {
+      "type": "object",
+      "required": ["primary"],
+      "properties": {
+        "primary": { "type": "string" },
+        "secondary": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "keywords": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "provides": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]+:\\d+\\.\\d+$" }
+    },
+    "requires": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]+:\\d+\\.\\d+$" }
+    },
+    "side_effects": {
+      "type": "object",
+      "properties": {
+        "network": {
+          "type": "object",
+          "properties": {
+            "outbound": { "type": "array", "items": { "type": "string" } },
+            "inbound": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "filesystem": {
+          "type": "object",
+          "properties": {
+            "read": { "type": "array", "items": { "type": "string" } },
+            "write": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "secrets": {
+          "type": "object",
+          "properties": {
+            "read": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "os": {
+          "type": "object",
+          "properties": {
+            "screen_read": { "type": "boolean" },
+            "input_injection": { "type": "boolean" },
+            "subprocess": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "properties": {
+        "memory_mb_idle": { "type": "integer", "minimum": 0 },
+        "memory_mb_active": { "type": "integer", "minimum": 0 },
+        "cold_start_ms": { "type": "integer", "minimum": 0 },
+        "cpu_cores_required": { "type": "number", "minimum": 0 },
+        "storage_mb": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "platforms": {
+      "type": "object",
+      "required": ["supported"],
+      "properties": {
+        "supported": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "linux-x64", "linux-arm64",
+              "macos-x64", "macos-arm64",
+              "windows-x64", "android", "ios",
+              "browser", "esp32"
+            ]
+          },
+          "minItems": 1
+        },
+        "unsupported": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "object" }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["stdio", "http-mcp", "sse"] },
+        "command": { "type": "array", "items": { "type": "string" } },
+        "env_required": { "type": "array", "items": { "type": "string" } },
+        "url": { "type": "string" },
+        "token": { "type": "string" }
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "properties": {
+        "python": { "type": "string" },
+        "python_packages": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "audit": {
+      "type": "object",
+      "required": ["level"],
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": ["official_verified", "community_signed", "experimental"]
+        },
+        "audited_at": { "type": "string", "format": "date-time" },
+        "auditor_signature": { "type": "string" },
+        "review_url": { "type": "string", "format": "uri" },
+        "community_score": { "type": "number", "minimum": 0, "maximum": 5 },
+        "install_count": { "type": "integer", "minimum": 0 },
+        "reported_incidents": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "docs": {
+      "type": "object",
+      "properties": {
+        "readme": { "type": "string" },
+        "config_guide": { "type": "string" },
+        "examples": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
